@@ -158,10 +158,6 @@ class CompResource extends Resource
                         default => $state,
                     })
                     ->sortable(),
-                Tables\Columns\IconColumn::make('hidden')
-                    ->boolean()
-                    ->trueIcon('heroicon-o-eye-slash')
-                    ->falseIcon('heroicon-o-eye'),
                 Tables\Columns\TextColumn::make('slug')
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -180,7 +176,8 @@ class CompResource extends Resource
                         2 => 'Medium',
                         3 => 'Hard',
                     ]),
-                Tables\Filters\TernaryFilter::make('hidden'),
+                Tables\Filters\TernaryFilter::make('hidden')
+                    ->default(false),
             ])
             ->defaultSort('tier');
     }

@@ -98,14 +98,19 @@ class CardResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('race')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('set_name')
-                    ->label('Set')
-                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_battlegrounds_pool_minion')
                     ->label('Pool')
                     ->boolean(),
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('set_name')
+                    ->label('Set')
+                    ->options(fn () => Card::whereNotNull('set_name')
+                        ->distinct()
+                        ->pluck('set_name', 'set_name')
+                        ->sort()
+                        ->all())
+                    ->default('BATTLEGROUNDS'),
                 Tables\Filters\SelectFilter::make('tech_level')
                     ->label('Tavern Tier')
                     ->options([
@@ -121,13 +126,6 @@ class CardResource extends Resource
                     ->options(fn () => Card::whereNotNull('race')
                         ->distinct()
                         ->pluck('race', 'race')
-                        ->sort()
-                        ->all()),
-                Tables\Filters\SelectFilter::make('set_name')
-                    ->label('Set')
-                    ->options(fn () => Card::whereNotNull('set_name')
-                        ->distinct()
-                        ->pluck('set_name', 'set_name')
                         ->sort()
                         ->all()),
             ])
