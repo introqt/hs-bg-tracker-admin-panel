@@ -72,6 +72,9 @@
             "npm run types:check",
             "@test"
         ],
+        "fly:deploy": [
+            "fly deploy -c fly.toml"
+        ],
         "test": [
             "@php artisan config:clear --ansi",
             "@lint:check",

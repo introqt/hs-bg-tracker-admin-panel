@@ -1,3 +1,4 @@
+# This app is already configured for Fly. Use `fly deploy -c fly.toml` instead of `fly launch`.
 app = "hs-bg-tracker-admin-panel"
 primary_region = "waw"
 
