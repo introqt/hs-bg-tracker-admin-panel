@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'hs_bg_tracker' => [
+        'admin_url' => env('ADMIN_PANEL_URL', rtrim((string) env('APP_URL', 'http://localhost:8000'), '/').'/admin'),
+        'api_url' => env('TRACKER_API_URL', rtrim((string) env('APP_URL', 'http://localhost:8000'), '/').'/api'),
+        'app_url' => env('TRACKER_APP_URL'),
+    ],
+
 ];

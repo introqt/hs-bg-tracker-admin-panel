@@ -1,0 +1,37 @@
+app = "hs-bg-tracker-admin-panel"
+primary_region = "waw"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[deploy]
+  release_command = "sh docker/release.sh"
+
+[env]
+  APP_ENV = "production"
+  APP_DEBUG = "false"
+  APP_URL = "https://hs-bg-tracker-admin-panel.fly.dev"
+  APP_DOMAIN = "hs-bg-tracker-admin-panel.fly.dev"
+  ADMIN_PANEL_URL = "https://hs-bg-tracker-admin-panel.fly.dev/admin"
+  TRACKER_API_URL = "https://hs-bg-tracker-admin-panel.fly.dev/api"
+  LOG_CHANNEL = "stderr"
+  LOG_LEVEL = "info"
+  CACHE_STORE = "database"
+  QUEUE_CONNECTION = "database"
+  SESSION_DRIVER = "database"
+  SESSION_SECURE_COOKIE = "true"
+  TRUSTED_PROXIES = "*"
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "1gb"

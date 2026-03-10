@@ -2,6 +2,32 @@
 
 use Laravel\Sanctum\Sanctum;
 
+$statefulHostFromUrl = static function (?string $url): ?string {
+    if (! is_string($url) || $url === '') {
+        return null;
+    }
+
+    $host = parse_url($url, PHP_URL_HOST);
+    $port = parse_url($url, PHP_URL_PORT);
+
+    if (! is_string($host) || $host === '') {
+        return null;
+    }
+
+    return is_int($port) ? $host.':'.$port : $host;
+};
+
+$statefulDomains = array_values(array_filter(array_unique([
+    'localhost',
+    'localhost:3000',
+    '127.0.0.1',
+    '127.0.0.1:8000',
+    '::1',
+    Sanctum::currentApplicationUrlWithPort(),
+    $statefulHostFromUrl(env('APP_URL')),
+    $statefulHostFromUrl(env('TRACKER_APP_URL')),
+])));
+
 return [
 
     /*
@@ -15,12 +41,7 @@ return [
     |
     */
 
-    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
-        '%s%s',
-        'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
-        Sanctum::currentApplicationUrlWithPort(),
-        // Sanctum::currentRequestHost(),
-    ))),
+    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', implode(',', $statefulDomains))),
 
     /*
     |--------------------------------------------------------------------------
